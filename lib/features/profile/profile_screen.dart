@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
@@ -24,7 +25,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _loadData();
   }
@@ -102,11 +102,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   selectedFile(image);
                 }
               },
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(AppSizes.w16),
               child: Row(
                 children: [
                   Icon(Icons.camera_alt),
-                  SizedBox(width: 8),
+                  SizedBox(width: AppSizes.w8),
                   Text("Camera"),
                 ],
               ),
@@ -121,11 +121,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   selectedFile(image);
                 }
               },
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(AppSizes.w16),
               child: Row(
                 children: [
                   Icon(Icons.photo_library),
-                  SizedBox(width: 8),
+                  SizedBox(width: AppSizes.w8),
                   Text("Gallery"),
                 ],
               ),
@@ -153,7 +153,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           )
         : Padding(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(AppSizes.w16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -161,7 +161,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   "My Profile",
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSizes.h16),
                 Center(
                   child: Column(
                     children: [
@@ -179,7 +179,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               backgroundImage: userImagePath == null
                                   ? AssetImage('assets/images/img.png')
                                   : FileImage(File(userImagePath!)),
-                              radius: 60,
+                              radius: AppSizes.r60,
                               backgroundColor: Colors.transparent,
                             ),
                           ),
@@ -193,8 +193,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               });
                             },
                             child: Container(
-                              width: 34,
-                              height: 34,
+                              width: AppSizes.w34,
+                              height: AppSizes.h34,
                               decoration: BoxDecoration(
                                 color: Theme.of(
                                   context,
@@ -204,12 +204,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ? null
                                     : Border.all(color: Color(0xFFD1DAD6)),
                               ),
-                              child: Icon(Icons.camera_alt, size: 18),
+                              child: Icon(Icons.camera_alt, size: AppSizes.r18),
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: AppSizes.h8),
                       Text(
                         userName!,
                         style: Theme.of(context).textTheme.labelSmall,
@@ -221,12 +221,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: 24),
+                SizedBox(height: AppSizes.h24),
                 Text(
                   "Profile Info",
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
-                SizedBox(height: 16),
+                SizedBox(height: AppSizes.h16),
                 Column(
                   children: [
                     ListTile(
@@ -246,7 +246,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           _loadData();
                         }
                       },
-                      // visualDensity: VisualDensity.compact,
                       contentPadding: EdgeInsets.zero,
                       leading: CustomSvgPicture(
                         path: 'assets/images/profile.svg',
@@ -256,9 +255,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       title: Text("User Details"),
                     ),
-                    Divider(thickness: 1),
+                    Divider(thickness: AppSizes.w1),
                     ListTile(
-                      // visualDensity: VisualDensity.compact,
                       contentPadding: EdgeInsets.zero,
                       leading: CustomSvgPicture(path: 'assets/images/mode.svg'),
                       trailing: ValueListenableBuilder(
@@ -275,12 +273,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       title: Text("Dark Mode"),
                     ),
 
-                    Divider(thickness: 1),
+                    Divider(thickness: AppSizes.w1),
                     ListTile(
                       onTap: () {
                         _showAlertDialog();
                       },
-                      // visualDensity: VisualDensity.compact,
                       contentPadding: EdgeInsets.zero,
                       leading: CustomSvgPicture(
                         path: 'assets/images/log_out.svg',

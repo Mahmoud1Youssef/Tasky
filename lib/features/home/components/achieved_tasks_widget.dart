@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/features/tasks/controllers/tasks_controller.dart';
 import '../../../core/theme/theme_controller.dart';
 
@@ -13,10 +14,10 @@ class AchievedTasksWidget extends StatelessWidget {
       builder: (BuildContext context, TasksController controller, Widget? child) {
         return Container(
           width: double.infinity,
-          padding: EdgeInsets.all(16),
+          padding: EdgeInsets.all(AppSizes.w16),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppSizes.r20),
             border: Border.all(
               color: ThemeController.isDark()
                   ? Colors.transparent
@@ -33,7 +34,7 @@ class AchievedTasksWidget extends StatelessWidget {
                     "Achieved Tasks",
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  SizedBox(height: 4),
+                  SizedBox(height: AppSizes.h4),
                   Text(
                     "${controller.totalDoneTasks} Out of ${controller.totalTasks} Done",
                     style: Theme.of(context).textTheme.titleSmall,
@@ -46,8 +47,8 @@ class AchievedTasksWidget extends StatelessWidget {
                   Transform.rotate(
                     angle: -pi / 2,
                     child: SizedBox(
-                      width: 48,
-                      height: 48,
+                      width: AppSizes.w48,
+                      height: AppSizes.h48,
                       child: CircularProgressIndicator(
                         value: controller.percent,
                         valueColor: AlwaysStoppedAnimation(Color(0xFF16AF68)),
@@ -56,7 +57,7 @@ class AchievedTasksWidget extends StatelessWidget {
                                 ThemeMode.dark
                             ? Color(0xFF6D6D6D)
                             : Color(0xFF9E9E9E),
-                        strokeWidth: 4,
+                        strokeWidth: AppSizes.w4,
                       ),
                     ),
                   ),

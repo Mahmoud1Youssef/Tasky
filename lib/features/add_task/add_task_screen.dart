@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
 import 'package:tasky/features/add_task/add_task_controller.dart';
 
@@ -16,7 +17,7 @@ class AddTaskScreen extends StatelessWidget {
           appBar: AppBar(title: Text("New Task")),
           body: SafeArea(
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(AppSizes.w16),
               child: Form(
                 key: controller.key,
                 child: Column(
@@ -39,7 +40,7 @@ class AddTaskScreen extends StatelessWidget {
                                 return null;
                               },
                             ),
-                            SizedBox(height: 20),
+                            SizedBox(height: AppSizes.h20),
                             CustomTextFormField(
                               controller: controller.taskDescriptionController,
                               title: "Task Description",
@@ -48,7 +49,7 @@ class AddTaskScreen extends StatelessWidget {
                               maxLines: 5,
                             ),
 
-                            SizedBox(height: 20),
+                            SizedBox(height: AppSizes.h20),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -79,11 +80,8 @@ class AddTaskScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20),
+                    SizedBox(height: AppSizes.h20),
                     ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        fixedSize: Size(MediaQuery.of(context).size.width, 40),
-                      ),
                       icon: Icon(Icons.add),
                       label: Text("Add Task"),
                       onPressed: () async {

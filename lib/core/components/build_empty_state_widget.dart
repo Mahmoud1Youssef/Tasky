@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
-import '../theme/theme_controller.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
+import 'package:tasky/core/theme/theme_controller.dart';
 
 class BuildEmptyStateWidget extends StatelessWidget {
   const BuildEmptyStateWidget({
@@ -19,25 +19,25 @@ class BuildEmptyStateWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.assignment_outlined, size: 64, color: Color(0xFF6D6D6D)),
-          SizedBox(height: 16),
+          SizedBox(height: AppSizes.h16),
           Text(
             primaryEmptyMessage ?? "No Data",
             style: TextStyle(
               color: ThemeController.isDark()
                   ? Color(0xFFFFFCFC)
                   : Color(0xFF161F1B),
-              fontSize: 18,
+              fontSize: AppSizes.sp18,
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 8),
+          SizedBox(height: AppSizes.h8),
           Text(
             secondEmptyMessage ?? "No Data",
             style: TextStyle(
               color: ThemeController.isDark()
                   ? Color(0xFFC6C6C6)
                   : Color(0xFF3A4640),
-              fontSize: 14,
+              fontSize: AppSizes.sp14,
             ),
           ),
         ],

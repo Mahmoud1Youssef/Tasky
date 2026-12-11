@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/core/enums/task_item_actions_enum.dart';
 import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/models/task_model.dart';
@@ -76,14 +77,14 @@ class TaskItemWidget extends StatelessWidget {
               child: SafeArea(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: EdgeInsets.symmetric(horizontal: AppSizes.w16, vertical: AppSizes.h8),
                     child: Form(
                       key: key,
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: 18),
+                          SizedBox(height: AppSizes.h18),
                           CustomTextFormField(
                             controller: taskNameController,
                             title: "Task Name",
@@ -97,7 +98,7 @@ class TaskItemWidget extends StatelessWidget {
                             },
                           ),
 
-                          SizedBox(height: 20),
+                          SizedBox(height: AppSizes.h20),
                           CustomTextFormField(
                             controller: taskDescriptionController,
                             title: "Task Description",
@@ -106,7 +107,7 @@ class TaskItemWidget extends StatelessWidget {
                             maxLines: 5,
                           ),
 
-                          SizedBox(height: 20),
+                          SizedBox(height: AppSizes.h20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -124,14 +125,8 @@ class TaskItemWidget extends StatelessWidget {
                               ),
                             ],
                           ),
-                          SizedBox(height: 24),
+                          SizedBox(height: AppSizes.h24),
                           ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(
-                              fixedSize: Size(
-                                MediaQuery.of(context).size.width,
-                                40,
-                              ),
-                            ),
                             icon: Icon(Icons.edit),
                             label: Text("Edit Task"),
                             onPressed: () async {
@@ -185,12 +180,12 @@ class TaskItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56,
+      height: AppSizes.h56,
       width: double.infinity,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppSizes.r20),
         border: Border.all(
           color: ThemeController.isDark()
               ? Colors.transparent
@@ -199,12 +194,12 @@ class TaskItemWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SizedBox(width: 16),
+          SizedBox(width: AppSizes.w16),
           CustomCheckBox(
             value: model.isDone,
             onChanged: (bool? value) => onChanged(value),
           ),
-          SizedBox(width: 16),
+          SizedBox(width: AppSizes.w16),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,

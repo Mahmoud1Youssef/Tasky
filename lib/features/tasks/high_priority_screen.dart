@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:tasky/core/components/task_list_widget.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/features/tasks/controllers/tasks_controller.dart';
-import '../../core/components/task_list_widget.dart';
 
 class HighPriorityScreen extends StatelessWidget {
   const HighPriorityScreen({super.key});
@@ -13,7 +14,7 @@ class HighPriorityScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text("High Priority Tasks")),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: EdgeInsets.all(AppSizes.w16),
         child: controller.isLoading
             ? Center(
                 child: CircularProgressIndicator(

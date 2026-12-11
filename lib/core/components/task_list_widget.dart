@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/models/task_model.dart';
 import 'package:tasky/core/components/build_empty_state_widget.dart';
 import 'package:tasky/core/components/task_item_widget.dart';
@@ -29,7 +30,7 @@ class TaskListWidget extends StatelessWidget {
             secondEmptyMessage: secondEmptyMessage,
           )
         : ListView.separated(
-            padding: EdgeInsets.only(bottom: 56),
+            padding: EdgeInsets.only(bottom: AppSizes.h56),
             itemCount: tasks.length,
             itemBuilder: (BuildContext context, int index) {
               return TaskItemWidget(
@@ -44,7 +45,7 @@ class TaskListWidget extends StatelessWidget {
               );
             },
             separatorBuilder: (BuildContext context, int index) {
-              return SizedBox(height: 8);
+              return SizedBox(height: AppSizes.h8);
             },
           );
   }

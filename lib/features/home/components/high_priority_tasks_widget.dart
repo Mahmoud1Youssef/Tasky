@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
+import 'package:tasky/core/theme/theme_controller.dart';
 import 'package:tasky/core/widgets/custom_check_box.dart';
-import '../../../core/theme/theme_controller.dart';
-import '../../tasks/controllers/tasks_controller.dart';
-import '../../tasks/high_priority_screen.dart';
+import 'package:tasky/features/tasks/controllers/tasks_controller.dart';
+import 'package:tasky/features/tasks/high_priority_screen.dart';
 
 class HighPriorityTasksWidget extends StatelessWidget {
   const HighPriorityTasksWidget({super.key});
@@ -18,10 +19,14 @@ class HighPriorityTasksWidget extends StatelessWidget {
 
             return Container(
               width: double.infinity,
-              padding: EdgeInsets.only(right: 16, left: 16, bottom: 4),
+              padding: EdgeInsets.only(
+                right: AppSizes.w16,
+                left: AppSizes.w16,
+                bottom: AppSizes.h4,
+              ),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppSizes.r20),
                 border: Border.all(
                   color: ThemeController.isDark()
                       ? Colors.transparent
@@ -37,23 +42,23 @@ class HighPriorityTasksWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: 12),
+                          padding: EdgeInsets.only(top: AppSizes.h12),
                           child: Text(
                             "High Priority Tasks",
                             style: TextStyle(
                               color: Color(0xFF15B86C),
-                              fontSize: 14,
+                              fontSize: AppSizes.sp14,
                               fontWeight: FontWeight(400),
                             ),
                           ),
                         ),
-                        SizedBox(height: 16),
+                        SizedBox(height: AppSizes.h16),
                         ...tasksList.reversed
                             .where((e) => e.isHighPriority)
                             .take(4)
                             .map((element) {
                               return Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
+                                padding: EdgeInsets.only(bottom: AppSizes.h8),
                                 child: Row(
                                   children: [
                                     CustomCheckBox(
@@ -62,7 +67,7 @@ class HighPriorityTasksWidget extends StatelessWidget {
                                         controller.doneTask(value, element.id);
                                       },
                                     ),
-                                    SizedBox(width: 8),
+                                    SizedBox(width: AppSizes.w8),
                                     Expanded(
                                       child: Text(
                                         element.taskName,
@@ -96,16 +101,16 @@ class HighPriorityTasksWidget extends StatelessWidget {
                       controller.init();
                     },
                     child: Padding(
-                      padding: const EdgeInsets.only(
-                        left: 8.0,
-                        right: 8.0,
-                        bottom: 8.0,
-                        top: 12,
+                      padding: EdgeInsets.only(
+                        left: AppSizes.w8,
+                        right: AppSizes.w8,
+                        bottom: AppSizes.h8,
+                        top: AppSizes.h12,
                       ),
                       child: Container(
-                        width: 40,
-                        height: 40,
-                        padding: EdgeInsets.all(8),
+                        width: AppSizes.w40,
+                        height: AppSizes.h40,
+                        padding: EdgeInsets.all(AppSizes.w8),
                         decoration: BoxDecoration(
                           color: Theme.of(context).colorScheme.primaryContainer,
                           shape: BoxShape.circle,
@@ -113,11 +118,13 @@ class HighPriorityTasksWidget extends StatelessWidget {
                             color: ThemeController.isDark()
                                 ? Color(0xFF6E6E6E)
                                 : Color(0xFFD1DAD6),
-                            width: 1,
+                            width: AppSizes.w1,
                           ),
                         ),
                         child: SvgPicture.asset(
                           'assets/images/arrow_up_right.svg',
+                          width: AppSizes.w24,
+                          height: AppSizes.h24,
                           colorFilter: ColorFilter.mode(
                             ThemeController.isDark()
                                 ? Color(0xFFC6C6C6)

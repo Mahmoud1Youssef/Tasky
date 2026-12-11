@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 
 ThemeData darkTheme = ThemeData(
   useMaterial3: true,
@@ -9,7 +10,7 @@ ThemeData darkTheme = ThemeData(
   ),
   scaffoldBackgroundColor: Color(0xFF181818),
   appBarTheme: AppBarTheme(
-    titleTextStyle: TextStyle(color: Color(0xFFFFFCFC), fontSize: 20),
+    titleTextStyle: TextStyle(color: Color(0xFFFFFCFC), fontSize: AppSizes.sp20),
     centerTitle: true,
     iconTheme: IconThemeData(color: Color(0xFFFFFCFC)),
     backgroundColor: Color(0xFF181818),
@@ -37,58 +38,55 @@ ThemeData darkTheme = ThemeData(
       if (states.contains(WidgetState.selected)) {
         return 0;
       }
-      return 2;
+      return AppSizes.w2;
     }),
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(
-    style: ButtonStyle(
-      backgroundColor: WidgetStateProperty.all(Color(0xFF15B86C)),
-      foregroundColor: WidgetStateProperty.all(Color(0xFFFFFCFC)),
-      textStyle: WidgetStateProperty.all(
-        TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
-      ),
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Color(0xFF15B86C),
+      foregroundColor: Color(0xFFFFFCFC),
+      textStyle: TextStyle(fontSize: AppSizes.sp14, fontWeight: FontWeight(500)),
+      minimumSize: Size.fromHeight(AppSizes.h40),
     ),
   ),
   textButtonTheme: TextButtonThemeData(
-    style: ButtonStyle(
-      foregroundColor: WidgetStateProperty.all(Color(0xFFFFFCFC)),
-    ),
+    style: TextButton.styleFrom(foregroundColor: Color(0xFFFFFCFC)),
   ),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     backgroundColor: Color(0xFF15B86C),
     foregroundColor: Color(0xFFFFFCFC),
-    extendedTextStyle: TextStyle(fontSize: 14, fontWeight: FontWeight(500)),
+    extendedTextStyle: TextStyle(fontSize: AppSizes.sp14, fontWeight: FontWeight(500)),
   ),
   textTheme: TextTheme(
     displaySmall: TextStyle(
       color: Color(0xFFFFFCFC),
-      fontSize: 24,
+      fontSize: AppSizes.sp24,
       fontWeight: FontWeight(400),
     ),
     displayMedium: TextStyle(
       color: Color(0xFFFFFFFF),
-      fontSize: 28,
+      fontSize: AppSizes.sp28,
       fontWeight: FontWeight(400),
     ),
     displayLarge: TextStyle(
       color: Color(0xFFFFFCFC),
-      fontSize: 32,
+      fontSize: AppSizes.sp32,
       fontWeight: FontWeight(400),
     ),
     titleSmall: TextStyle(
       color: Color(0xFFC6C6C6),
-      fontSize: 14,
+      fontSize: AppSizes.sp14,
       fontWeight: FontWeight(400),
     ),
     titleMedium: TextStyle(
       color: Color(0xFFFFFCFC),
-      fontSize: 16,
+      fontSize: AppSizes.sp16,
       fontWeight: FontWeight(400),
     ),
     //For Done Task
     titleLarge: TextStyle(
       color: Color(0xFFA0A0A0),
-      fontSize: 16,
+      fontSize: AppSizes.sp16,
       fontWeight: FontWeight.w400,
       decoration: TextDecoration.lineThrough,
       decorationColor: Color(0xFF49454F),
@@ -96,10 +94,10 @@ ThemeData darkTheme = ThemeData(
     ),
     labelSmall: TextStyle(
       color: Color(0xFFFFFCFC),
-      fontSize: 20,
+      fontSize: AppSizes.sp20,
       fontWeight: FontWeight.w400,
     ),
-    labelMedium: TextStyle(color: Colors.white, fontSize: 16),
+    labelMedium: TextStyle(color: Colors.white, fontSize: AppSizes.sp16),
   ),
   inputDecorationTheme: InputDecorationTheme(
     filled: true,
@@ -107,26 +105,26 @@ ThemeData darkTheme = ThemeData(
     hintStyle: TextStyle(
       color: Color(0xFF6D6D6D),
       fontWeight: FontWeight.w400,
-      fontSize: 16,
+      fontSize: AppSizes.sp16,
     ),
     border: OutlineInputBorder(
       borderSide: BorderSide.none,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppSizes.r16),
     ),
     errorBorder: OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.red, width: 1),
-      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: Colors.red, width: AppSizes.w1),
+      borderRadius: BorderRadius.circular(AppSizes.r16),
     ),
   ),
   checkboxTheme: CheckboxThemeData(
-    side: BorderSide(color: Color(0xFF6E6E6E), width: 2),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+    side: BorderSide(color: Color(0xFF6E6E6E), width: AppSizes.w2),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSizes.r4)),
   ),
   iconTheme: IconThemeData(color: Color(0xFFFFFCFC)),
   listTileTheme: ListTileThemeData(
     titleTextStyle: TextStyle(
       color: Color(0xFFFFFCFC),
-      fontSize: 16,
+      fontSize: AppSizes.sp16,
       fontWeight: FontWeight.w400,
     ),
   ),
@@ -148,12 +146,12 @@ ThemeData darkTheme = ThemeData(
     elevation: 2,
     shape: RoundedRectangleBorder(
       // side: BorderSide(color: Color(0xFF15B86C)),
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppSizes.r16),
     ),
     labelTextStyle: WidgetStateProperty.all(
       TextStyle(
         color: Color(0xFFFFFCFC),
-        fontSize: 18,
+        fontSize: AppSizes.sp18,
         fontWeight: FontWeight(400),
       ),
     ),

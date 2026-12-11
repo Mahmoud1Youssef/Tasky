@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tasky/core/components/build_empty_state_widget.dart';
 import 'package:tasky/core/components/task_item_widget.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/features/tasks/controllers/tasks_controller.dart';
 
 class SliverTaskListWidget extends StatelessWidget {
@@ -33,7 +34,7 @@ class SliverTaskListWidget extends StatelessWidget {
                     ),
                   )
                 : SliverPadding(
-                    padding: EdgeInsets.only(bottom: 80),
+                    padding: EdgeInsets.only(bottom: AppSizes.h80),
                     sliver: SliverList.separated(
                       itemCount: tasksList.length,
                       itemBuilder: (BuildContext context, int index) {
@@ -51,7 +52,7 @@ class SliverTaskListWidget extends StatelessWidget {
                         );
                       },
                       separatorBuilder: (BuildContext context, int index) {
-                        return SizedBox(height: 8);
+                        return SizedBox(height: AppSizes.h8);
                       },
                     ),
                   );

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tasky/core/constants/storage_key.dart';
-
-import '../services/preferences_manager.dart';
+import 'package:tasky/core/services/preferences_manager.dart';
 
 class ThemeController {
   static final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(

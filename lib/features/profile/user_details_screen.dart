@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tasky/core/constants/app_sizes.dart';
 import 'package:tasky/core/constants/storage_key.dart';
 import 'package:tasky/core/services/preferences_manager.dart';
 import 'package:tasky/core/widgets/custom_text_form_field.dart';
@@ -27,7 +28,6 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     userNameController.text = widget.userName;
     motivationQuoteController.text = widget.motivationQuote;
@@ -39,7 +39,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
       appBar: AppBar(title: Text("User Details")),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding:  EdgeInsets.all(AppSizes.w16),
           child: Form(
             key: _key,
             child: Column(
@@ -60,7 +60,7 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                             return null;
                           },
                         ),
-                        SizedBox(height: 20),
+                        SizedBox(height: AppSizes.h20),
                         CustomTextFormField(
                           controller: motivationQuoteController,
                           title: "Motivation Quote",
@@ -77,11 +77,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: AppSizes.h20),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    fixedSize: Size(MediaQuery.of(context).size.width, 40),
-                  ),
                   onPressed: () async {
                     if (_key.currentState?.validate() ?? false) {
                       await PreferencesManager().setString(
